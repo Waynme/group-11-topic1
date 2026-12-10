@@ -12,7 +12,7 @@ This project investigates real-world operating system log anomalies, fault-injec
 
 ## 1. Research Motivation
 
-Log monitoring and fault diagnosis play a critical role in modern cloud and operating system reliability. 
+Log monitoring and fault diagnosis play a critical role in modern cloud and operating system reliability.
 
 By analyzing real-world system execution traces, this project investigates how log event templates, instance-level session bursts, fault-injection triggers, and cross-component execution latencies are related.
 
@@ -46,7 +46,18 @@ The experimental evaluation utilizes benchmark system logs from the Loghub repos
 
 ---
 
-## 5. Repository Structure
+## 5. Team Responsibilities
+
+| Member | Role / Focus Area | Key Deliverables |
+| :--- | :--- | :--- |
+| 林宥樺| Log Parsing & Baseline EDA | Drain template extraction, temporal & component activity baselines |
+| 何厚澤,林鴻禧,曾鈺凱| Sessionization & Anomaly Modeling | VM session reconstruction, feature matrix & classification experiments |
+| 謝銘洋 | Fault Correlation & Root Cause Analysis | Fault-injection mapping, latency & cross-component root cause analysis |
+| 李冠緯,孫偉誠 | Documentation, Visualization & Slides | Charts, repository organization, README & final presentation |
+
+---
+
+## 6. Repository Structure
 
 ```text
 ├── data/               # Raw and parsed log traces + ground-truth labels
