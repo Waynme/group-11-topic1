@@ -1,32 +1,55 @@
-# Experimental Analysis of Real-World Operating Systems
-> **Operating Systems Final Project • Week 4 Checkpoint**  
-> **Topic 1:** Anomaly Detection, Fault-Injection Correlation & Root Cause Analysis (OpenStack & Linux)
+# Anomaly Detection, Fault-Injection Correlation & Root Cause Analysis
+
+**Topic 1 | Yuan Ze University | 2026**
+
+This project investigates real-world operating system log anomalies, fault-injection behavior, and root cause correlations using OpenStack cloud infrastructure traces and Linux system logs.
+
+* [Project Website](#)
+* [Final Presentation](#)
+* [Dataset Source](https://github.com/logpai/loghub)
 
 ---
 
-## 1. Ground-Truth Anomaly Mapping & Sessionization (Task 4.1)
+## 1. Research Motivation
 
-### 1.1 Instance-Level Session Reconstruction
-Building upon the structured templates and component-level temporal baselines established in Weeks 2 and 3, Week 4 correlates the parsed OpenStack log traces (`openstack_normal1.log`, `openstack_normal2.log`, and `openstack_abnormal.log`) against the repository's ground-truth label file (`anomaly_labels.txt`). By extracting 32-character hexadecimal Virtual Machine (VM) `instance_id` UUIDs from event payloads, individual log entries were grouped into lifecycle execution sessions.
+Log monitoring and fault diagnosis play a critical role in modern cloud and operating system reliability. 
 
-| Metric | Value | Description |
-| :--- | :---: | :--- |
-| **Total VM Sessions** | **2,069** | Reconstructed via instance UUIDs |
-| **Labeled Anomaly VMs** | **503** | 18,434 records in abnormal trace |
-| **Unique Event Templates** | **43** | Drain-extracted log signatures |
-| **Best Detection F1-Score** | **0.964** | Random Forest on Event Count Matrix |
+By analyzing real-world system execution traces, this project investigates how log event templates, instance-level session bursts, fault-injection triggers, and cross-component execution latencies are related.
 
 ---
 
-### 1.2 Week 2 Exploratory Baselines (OpenStack Activity, Templates & Components)
-To anchor Week 4's session-level anomaly modeling, the three core exploratory visualizations generated in Week 2 establish the temporal burst patterns, template frequency skew, and active OS service components across the OpenStack traces:
+## 2. Research Questions
 
-![OpenStack System Log Activity Over Time (1-Minute Intervals)](assets/chart1_activity_over_time.png)
-> **Chart 1 (Week 2): OpenStack System Log Activity Over Time (1-Minute Intervals).**  
-> Illustrates bursty operational windows (~135–170 events/min), quiescent intervals, and background heartbeat phases across the multi-day observation trace.
+* **RQ1 — Workload & Session Analysis:** How do normal and abnormal VM execution sessions differ in event frequency, template distribution, and component activity?
+* **RQ2 — Anomaly Detection & Fault Correlation:** How effectively can structured log templates and session-level feature matrices classify injected faults and system anomalies?
+* **RQ3 — Root Cause & Latency Analysis:** What failure propagation patterns exist across OS components (e.g., Nova Compute, Scheduler, Network), and how do fault conditions impact operation latency?
 
-| Template Distribution | Component Breakdown |
-| :---: | :---: |
-| ![Top 10 Recurring Log Message Template Distribution](assets/chart2_template_distribution.png) | ![OS Service Component Distribution](assets/chart3_component_distribution.png) |
-| **Chart 2 (Week 2): Top 10 Recurring Log Message Template Distribution.**<br>Drain-parsed template ranking showing extreme head dominance (Rank #1 exceeds 67,000 log lines) versus long-tail fault signatures. | **Chart 3 (Week 2): Active OS Service Components.**<br>Distribution of log events across core OpenStack subsystems (e.g., Nova Compute, Neutron, etc.). |
+---
 
+## 3. Dataset Overview
+
+The experimental evaluation utilizes benchmark system logs from the Loghub repository:
+
+* **OpenStack Logs:** `openstack_normal1.log`, `openstack_normal2.log`, `openstack_abnormal.log`, and ground-truth `anomaly_labels.txt`
+  * **Total VM Sessions:** 2,069 (reconstructed via 32-character hexadecimal `instance_id` UUIDs)
+  * **Labeled Anomaly VMs:** 503 (18,434 abnormal log records)
+  * **Extracted Event Templates:** 43 unique Drain log signatures
+* **Linux System Logs:** `Linux_2k.log` (authentication, kernel, and daemon fault traces)
+
+---
+
+## 4. Methodology & Progress Summary
+
+* **Phase 1 — Log Parsing & Template Extraction:** Parsed unstructured raw logs into structured event templates using the Drain algorithm and established baseline temporal activity profiles.
+* **Phase 2 — Sessionization & Anomaly Detection:** Grouped log events by VM `instance_id` and evaluated supervised/unsupervised classifiers on event count matrices, achieving an **F1-Score of 0.964** with Random Forest.
+* **Phase 3 — Fault Correlation & Root Cause Analysis:** Mapped anomalous event sequences to fault-injection scenarios and analyzed cross-component failure propagation.
+
+---
+
+## 5. Repository Structure
+
+```text
+├── data/               # Raw and parsed log traces + ground-truth labels
+├── notebooks/          # Exploratory data analysis, parsing, and modeling scripts
+├── results/            # Figures, confusion matrices, and evaluation metrics
+└── README.md           # Project overview and documentation
