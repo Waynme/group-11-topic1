@@ -169,8 +169,8 @@
         .callout strong {
             color: var(--primary);
         }
-        
-        /* 圖表容器與響應式雙欄網格樣式 */
+
+        /* 圖表容器與響應式網格樣式 */
         .chart-box {
             background: #ffffff;
             border: 1px solid var(--border);
@@ -268,7 +268,6 @@
         </div>
     </div>
 
-    <!-- Week 2 探索與活動趨勢圖表 -->
     <div class="chart-box">
         <img src="S__36618245.jpg" alt="OpenStack System Log Activity Over Time (1-Minute Intervals)">
         <div class="chart-caption">
@@ -286,9 +285,9 @@
             </div>
         </div>
         <div class="chart-box">
-            <img src="S__36618243.jpg" alt="Top 10 Most Frequent OpenStack Components">
+            <img src="S__36618243_2.jpg" alt="Top 10 Most Frequent OpenStack Components">
             <div class="chart-caption">
-                <strong>Figure 3 (Week 2/3 Component Profile):</strong> Top 10 Most Frequent OpenStack Components.
+                <strong>Figure 3 (OpenStack Component Profile):</strong> Top 10 Most Frequent OpenStack Components.
                 <code>nova.osapi_compute.wsgi.server</code> and <code>nova.virt.libvirt.imagecache</code> account for the majority of API and hypervisor log volume.
             </div>
         </div>
@@ -447,80 +446,88 @@
 
     <h3>3.2 Threshold Sensitivity & Historical Heuristics Comparison</h3>
     <p>
-        Prior to supervised classification, heuristic threshold screening (Experiment 5) was evaluated to flag suspicious hours based on log event density thresholds <code>F(h)</code>. That exploratory work underscored the limitations of static frequency thresholds when verified failure labels are absent:
+        In Experiment 5 (Threshold sensitivity), heuristic threshold screening was evaluated to flag suspicious hours based on log event density thresholds <code>F(h)</code> when verified failure labels are absent:
     </p>
 
     <div class="chart-box">
-        <img src="截圖 2026-12-10 晚上11.16.00.png" alt="Experiment 5 — Threshold sensitivity: Flagged hours under different thresholds">
+        <img src="截圖 2026-12-10 晚上11.16.00_2.png" alt="Experiment 5 — Threshold sensitivity: Flagged hours under different thresholds">
         <div class="chart-caption">
-            <strong>Figure 4 (Week 2/3 Sensitivity Analysis):</strong> Experiment 5 — Threshold Sensitivity.
-            Number of observed hours selected when <code>F(h)</code> meets or exceeds each threshold (5, 8, 10, 12, 15). Lower thresholds increase inspection workload while higher thresholds risk omitting true bursts, motivating Week 4's transition to supervised Random Forest detection.
+            <strong>Figure 4 (Experiment 5):</strong> Threshold Sensitivity.
+            Number of observed hours selected when <code>F(h)</code> meets or exceeds each threshold (5, 8, 10, 12, 15). Lower thresholds increase inspection workload while higher thresholds risk omitting true bursts.
         </div>
     </div>
 
     <h2>4. Week 3 Experimental Analysis & Sequence Interpretation</h2>
-    <h3>4.1 Component & Event Template Distributions (Linux System Logs)</h3>
+    <h3>4.1 Component & Event Template Distributions (Experiment 1 & Experiment 2)</h3>
     <p>
-        During Week 3, we conducted granular component and event-template analysis on the Linux system log subset (<code>n = 149</code>) to distinguish normal daemon activity from high-frequency authentication bursts:
+        Week 3 examined Linux system log records (<code>n = 149</code>) across service components and parsed event templates, as well as the documentation/report view from the Week 3 workspace:
     </p>
 
     <div class="chart-grid">
         <div class="chart-box">
-            <img src="截圖 2026-12-10 晚上11.14.36.png" alt="Experiment 1 — Component comparison">
+            <img src="截圖 2026-12-10 晚上11.14.19_2.png" alt="Experiment 1 — Component comparison">
             <div class="chart-caption">
                 <strong>Figure 5 (Week 3 — Experiment 1):</strong> Component Comparison.
                 SSH (<code>sshd</code>) produces 90 records (60.4%), compared with FTP (<code>ftpd</code>) at 31 (20.8%) and <code>su</code> at 20 (13.4%), indicating recorded service concentration rather than CPU load.
             </div>
         </div>
         <div class="chart-box">
-            <img src="截圖 2026-12-10 晚上11.14.47.png" alt="Experiment 2 — Event template frequency">
+            <img src="截圖 2026-12-10 晚上11.14.36_2.png" alt="Experiment 2 — Event template frequency">
             <div class="chart-caption">
                 <strong>Figure 6 (Week 3 — Experiment 2):</strong> Event Template Frequency.
-                <code>E16</code> (authentication failure, 39), <code>E27</code> (unknown-user check, 38), and <code>E29</code> (FTP connection, 30) account for 71.8% of records, whereas rare single-count events (e.g., <code>E37</code>/<code>E38</code>) represent normal service restarts.
+                <code>E16</code> (authentication failure, 39), <code>E27</code> (unknown-user check, 38), and <code>E29</code> (FTP connection, 30) account for 71.8% of records, while single-occurrence templates represent normal restarts.
             </div>
         </div>
     </div>
 
-    <h3>4.2 Temporal Bursts & Screening Threshold Evaluation</h3>
+    <div class="chart-box">
+        <img src="截圖 2026-12-10 晚上11.14.03_2.jpg" alt="Week 3 Linux System Log Report Overview (Experiment 1 & Experiment 2)">
+        <div class="chart-caption">
+            <strong>Figure 7 (Week 3 Workspace Snapshot):</strong> Week 3 Linux System Log Analysis View.
+            Shows Experiment 1 (component comparison) and Experiment 2 (event template frequency) within the Week 3 report layout.
+        </div>
+    </div>
+
+    <h3>4.2 Temporal Bursts & Screening Threshold Evaluation (Experiment 3 & Experiment 4)</h3>
     <p>
-        Tracking hourly log volume alongside a screening rule (<code>≥ 10</code> authentication-failure messages per hour) isolated four peak activity windows across the multi-day trace:
+        Tracking hourly log volume alongside a screening rule (<code>≥ 10</code> authentication-failure messages per hour) isolated peak activity hours across June 15–19:
     </p>
 
     <div class="chart-grid">
         <div class="chart-box">
-            <img src="截圖 2026-12-10 晚上11.15.19.png" alt="Experiment 3 — Temporal activity">
+            <img src="截圖 2026-12-10 晚上11.14.47_2.png" alt="Experiment 3 — Temporal activity">
             <div class="chart-caption">
-                <strong>Figure 7 (Week 3 — Experiment 3):</strong> Temporal Activity by Observed Hour.
-                The busiest window (June 15, 12:00–12:59) records 24 events driven by SSH authentication checks, while June 18 peaks are explained by FTP traffic.
+                <strong>Figure 8 (Week 3 — Experiment 3):</strong> Temporal Activity by Observed Hour.
+                June 15, 12:00–12:59 is the busiest hour (24 records: 12 authentication failures and 12 unknown-user checks), while June 18 peaks reflect FTP traffic.
             </div>
         </div>
         <div class="chart-box">
-            <img src="截圖 2026-12-10 晚上11.15.51.png" alt="Experiment 4 — Abnormal event investigation">
+            <img src="截圖 2026-12-10 晚上11.15.19_2.png" alt="Experiment 4 — Abnormal event investigation">
             <div class="chart-caption">
-                <strong>Figure 8 (Week 3 — Experiment 4):</strong> Abnormal Event Investigation.
-                50 messages (33.6% of all records) match the authentication-failure proxy, flagging 4 of 15 observed hours (26.7%) above the screening threshold.
+                <strong>Figure 9 (Week 3 — Experiment 4):</strong> Abnormal Event Investigation.
+                50 messages (33.6% of all records; 55.6% of SSH records) match the authentication-failure proxy, flagging 4 of 15 observed hours (26.7%).
             </div>
         </div>
     </div>
 
-    <h3>4.3 Concrete Event Sequence Diagnosis (OS Interpretation)</h3>
+    <h3>4.3 Concrete Event Sequence Diagnosis (Sequence A & Sequence B)</h3>
     <p>
-        To avoid conflating unusual log bursts with confirmed system failures, Week 3 examined concrete multi-line event sequences across flagged hours and scheduled maintenance windows:
+        To avoid conflating unusual log bursts with confirmed system failures, Week 3 inspected concrete multi-line event sequences across flagged hours and scheduled maintenance windows:
     </p>
 
     <div class="chart-grid">
         <div class="chart-box">
-            <img src="截圖 2026-12-10 晚上11.15.42.png" alt="Concrete event sequence A: SSH authentication">
+            <img src="截圖 2026-12-10 晚上11.15.42_2.png" alt="Concrete event sequence A: SSH authentication">
             <div class="chart-caption">
-                <strong>Figure 9 (Week 3 — Sequence A):</strong> SSH Authentication Burst (June 15, 12:12:34).
-                Successive pairs of <code>E27</code> and <code>E16</code> with distinct PIDs reflect concurrent authentication-processing instances rather than a system crash.
+                <strong>Figure 10 (Week 3 — Sequence A):</strong> SSH Authentication Sequence (June 15, 12:12:34).
+                Three successive pairs of <code>E27</code> and <code>E16</code> with distinct PIDs per pair reflect concurrent authentication-processing instances rather than a system crash.
             </div>
         </div>
         <div class="chart-box">
-            <img src="截圖 2026-12-10 晚上11.16.00.png" alt="Concrete event sequence B: maintenance and service restart">
+            <img src="截圖 2026-12-10 晚上11.15.51_2.png" alt="Concrete event sequence B: maintenance and service restart">
             <div class="chart-caption">
-                <strong>Figure 10 (Week 3 — Sequence B):</strong> Maintenance & Service Restart (June 19, 04:08–04:09).
-                Clean <code>cups</code> and <code>syslogd</code> restarts alongside a recurring <code>logrotate</code> exit status 1 illustrate localized utility errors during cron maintenance.
+                <strong>Figure 11 (Week 3 — Sequence B):</strong> Maintenance & Service Restart (June 19, 04:08–04:09).
+                <code>su</code>, <code>cups</code>, and <code>syslogd</code> restarts alongside recurring <code>logrotate</code> abnormal exits (status 1) around 04:00 indicate scheduled maintenance and localized utility errors.
             </div>
         </div>
     </div>
@@ -536,3 +543,5 @@
 </div>
 </body>
 </html>
+
+                    
